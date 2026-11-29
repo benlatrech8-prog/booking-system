@@ -51,3 +51,4 @@ Then open http://127.0.0.1:8000/docs
 - Run the tests automatically on GitHub (CI)
 🚧 Next:
 - Deploy with Docker
+- Validate emails (reject empty or invalid ones)
