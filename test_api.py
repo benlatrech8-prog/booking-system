@@ -162,4 +162,12 @@ def test_create_client():
     })
     assert response.status_code == 422
 
+    response = client.post("/clients", json={
+        "name":"ALi",
+        "phone":"09010101010",
+        "email":"ali@example.com"
+    })
+    assert response.status_code == 409
+    assert response.json() == {"detail": "This email is already registered"}
+
 

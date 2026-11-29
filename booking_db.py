@@ -35,9 +35,12 @@ class BookingDB():
         self.conn.commit()
 
     def add_client(self, name, phone, email):
+        if self.email_exists(email):
+            return "duplicate_email"
         cur = self.conn.cursor()
         cur.execute("INSERT INTO clients (name, phone, email) VALUES (?,?,?) ",(name,phone,email))
         self.conn.commit()
+        return "ok"
     def add_service(self, name, duration, price):
         cur = self.conn.cursor()
         cur.execute("INSERT INTO services (type, duration, price) VALUES (?,?,?) ",(name, duration, price))
@@ -69,6 +72,16 @@ class BookingDB():
             return False
         else :
             return True
+
+    def email_exists(self, email):
+        cur = self.conn.cursor()
+        cur.execute("SELECT name, phone, email FROM clients WHERE clients.email = ?",(email,))
+        rows = cur.fetchone()
+        if rows is None:
+            return False
+        else :
+            return True
+
 
     def add_booking(self,client_id, service_id, date, start_time):
         if not self.client_exists(client_id):

@@ -88,6 +88,17 @@ def test_free_slots():
     assert {"free": "09:00", "until": "10:00"} not in slots      # ?
     assert {"free": "09:30", "until": "10:30"} not in slots      # ? (the slot step=60 would miss!)
     assert slots[-1] == {"free": "19:00", "until": "20:00"}     # last possible start?
+
+def test_add_client():
+    db = BookingDB(":memory:")
+    assert db.add_client("Ali", "0151 0000000", "ali@example.com") == "ok"
+    assert db.add_client("Ali", "0151 0000000", "ali@example.com") == "duplicate_email"
+    assert db.add_client("sara", "0151 0000000", "sara@example.com") == "ok"
+
+    count =db.conn.execute("SELECT COUNT(*) FROM clients").fetchone()[0]
+    assert count == 2
+
+
 if __name__ == "__main__":
     test_is_free()
     test_add_booking()

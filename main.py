@@ -52,7 +52,9 @@ class ClientRequest(BaseModel):
     email: str
 @app.post("/clients",status_code=201)
 def create_client(client: ClientRequest):
-    db.add_client(client.name, client.phone, client.email)
+    result = db.add_client(client.name, client.phone, client.email)
+    if result == "duplicate_email":
+        raise HTTPException(status_code=409, detail="This email is already registered")
     return{"message": "client added"}
 
 @app.delete("/bookings/{booking_id}")
