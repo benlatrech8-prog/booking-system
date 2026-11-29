@@ -1,5 +1,5 @@
 # Car Wash Booking System
-
+![Tests](https://github.com/benlatrech8-prog/booking-system/actions/workflows/tests.yml/badge.svg)
 Backend for a car wash booking system, built with Python and SQLite.
 
 ## Why
@@ -47,7 +47,6 @@ Then open http://127.0.0.1:8000/docs
 - tests with pytest.
 - Cancel a booking (DELETE /bookings/{id}).
 - Show free time slots for a day(GET /slots).
-
-🚧 Next:
 - Run the tests automatically on GitHub (CI)
+🚧 Next:
 - Deploy with Docker
