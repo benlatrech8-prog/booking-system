@@ -54,7 +54,7 @@ class BookingDB():
     def is_free(self, date,new_start, new_end):
         cur = self.conn.cursor()
         cur.execute("""SELECT COUNT(*) FROM bookings
-               WHERE date = ? AND start_time <= ? AND end_time > ?""", (date, new_end, new_start))
+               WHERE date = ? AND start_time < ? AND end_time > ?""", (date, new_end, new_start))
         rows= cur.fetchone()
         if rows[0] == 0:
             return True
