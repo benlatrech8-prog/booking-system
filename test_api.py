@@ -138,3 +138,28 @@ def test_slots_on():
     response = client.get("/slots?date=2026-11-29&service_id=99")
     assert response.status_code == 404
     assert response.json() == {"detail": "This service doesn't exist"}
+
+def test_create_client():
+    main.db = BookingDB(":memory:")
+    response = client.post("/clients", json={
+        "name":"ALi",
+        "phone":"09010101010",
+        "email":"ali@example.com"
+    })
+    assert response.status_code == 201
+    assert response.json() == {"message": "client added"}
+
+    response = client.post("/clients", json={
+        "name":"ALi",
+        "phone":"21345676",
+    })
+    assert response.status_code == 422
+
+    response = client.post("/clients", json={
+        "name":"ALi",
+        "phone":9010101010,
+        "email":"ali@example.com"
+    })
+    assert response.status_code == 422
+
+
