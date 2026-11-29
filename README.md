@@ -1,5 +1,6 @@
 # Car Wash Booking System
 ![Tests](https://github.com/benlatrech8-prog/booking-system/actions/workflows/tests.yml/badge.svg)
+
 Backend for a car wash booking system, built with Python and SQLite.
 
 ## Why
