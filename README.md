@@ -36,6 +36,10 @@ Three tables:
     fastapi dev main.py
 Then open http://127.0.0.1:8000/docs
 
+## Run with Docker
+    docker build -t booking-system .
+    docker run -p 8000:8000 booking-system
+
 ## Tests
     pytest
 
