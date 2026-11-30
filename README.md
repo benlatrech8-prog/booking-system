@@ -1,7 +1,8 @@
 # Car Wash Booking System
+
 ![Tests](https://github.com/benlatrech8-prog/booking-system/actions/workflows/tests.yml/badge.svg)
 
-Backend for a car wash booking system, built with Python and SQLite.
+Backend for a car wash booking system, built with Python, FastAPI and SQLite.
 
 ## Why
 I had built a static frontend for a car wash. This project turns it into a
@@ -17,6 +18,7 @@ Three tables:
 ## Business rules
 - No double booking: a new booking can't overlap an existing one.
 - Bookings only during opening hours (08:00–20:00).
+- One account per email address.
 
 ## API
 | Method | URL | What it does |
@@ -24,7 +26,7 @@ Three tables:
 | GET | /services | List the services |
 | GET | /bookings?date=YYYY-MM-DD | Bookings of one day |
 | GET | /slots?date=...&service_id=... | Free time slots |
-| POST | /clients | Add a client |
+| POST | /clients | Add a client (201, 409 if the email exists) |
 | POST | /bookings | Book (201, 400, 404, 409) |
 | DELETE | /bookings/{id} | Cancel a booking |
 
@@ -32,27 +34,39 @@ Three tables:
     python3 -m venv .venv
     source .venv/bin/activate
     pip install -r requirements.txt
+    mkdir -p data
     python3 seed.py
     fastapi dev main.py
+
 Then open http://127.0.0.1:8000/docs
 
 ## Run with Docker
     docker build -t booking-system .
-    docker run -p 8000:8000 booking-system
+    docker run -p 8000:8000 -v booking-data:/app/data booking-system
+
+In another terminal, add the services once:
+
+    docker exec <container-name> python seed.py
+
+The database lives in the `booking-data` volume, so it survives when the
+container is removed.
 
 ## Tests
     pytest
 
+Tests run automatically on every push with GitHub Actions.
+
 ## Status
-✅ Done: 
-- database layer.
-- REST API with FastAPI (GET /services, GET /bookings).
-- POST /clients.
-- POST /bookings with 201/400/404/409.
-- tests with pytest.
-- Cancel a booking (DELETE /bookings/{id}).
-- Show free time slots for a day(GET /slots).
-- Run the tests automatically on GitHub (CI)
+✅ Done:
+- Database layer with SQLite
+- REST API with FastAPI
+- Booking with double-booking check and opening hours
+- Cancel a booking and show free time slots
+- Reject duplicate client emails (409)
+- Tests with pytest + CI with GitHub Actions
+- Docker image with a volume for the database
+
 🚧 Next:
-- Deploy with Docker
 - Validate emails (reject empty or invalid ones)
+- Soft delete: keep cancelled bookings with a status
+- Deploy online

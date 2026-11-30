@@ -1,6 +1,6 @@
 from booking_db import BookingDB
 
-db = BookingDB("booking.db")
+db = BookingDB("data/booking.db")
 db.add_service("wash", 30, 25)
 db.add_service("full wash", 60, 45)
 db.add_client("nedjem", "+300000835", "ben@example.com")

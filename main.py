@@ -1,9 +1,12 @@
 from fastapi import FastAPI, HTTPException      # FastAPI = the reception desk, HTTPException = to send error codes
 from pydantic import BaseModel                  # to describe the shape of the JSON body
 from booking_db import BookingDB                # my database class (booking_db.py → booking_db)
+import os                              # at the top with the other imports
+
+os.makedirs("data", exist_ok=True)     # create data/ if it doesn't exist
 
 app = FastAPI()                                 # create the reception desk 🛎️
-db = BookingDB("booking.db")                    # open the book 📒 (a real file: data stays)
+db = BookingDB("data/booking.db")                    # open the book 📒 (a real file: data stays)
 
 
 # --- the shape of the "paper" the client sends for a booking 📝 ---
