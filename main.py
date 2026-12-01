@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException      # FastAPI = the reception desk, HTTPException = to send error codes
-from pydantic import BaseModel                  # to describe the shape of the JSON body
+from pydantic import BaseModel, EmailStr        # to describe the shape of the JSON body
 from booking_db import BookingDB                # my database class (booking_db.py → booking_db)
 import os                              # at the top with the other imports
 
@@ -52,7 +52,7 @@ def create_booking(booking: BookingRequest):    # FastAPI: JSON body → Pydanti
 class ClientRequest(BaseModel):
     name: str
     phone: str
-    email: str
+    email: EmailStr
 @app.post("/clients",status_code=201)
 def create_client(client: ClientRequest):
     result = db.add_client(client.name, client.phone, client.email)
