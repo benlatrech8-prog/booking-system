@@ -5,8 +5,17 @@ import os                              # at the top with the other imports
 
 os.makedirs("data", exist_ok=True)     # create data/ if it doesn't exist
 
+# Line 1: read the sticky note 📝 called DB_FILE.
+#   "DB_FILE"          → the NAME of the note (quotes: it's a name, a label 🏷️)
+#   "data/booking.db"  → the DEFAULT: used only if the note doesn't exist
+# The result goes into the box 📦 db_file.
+db_file = os.getenv("DB_FILE", "data/booking.db")
+
 app = FastAPI()                                 # create the reception desk 🛎️
-db = BookingDB("data/booking.db")                    # open the book 📒 (a real file: data stays)
+
+# Line 2: give BookingDB what's INSIDE the box.
+#   db_file without quotes → Python opens the box and uses its value
+db = BookingDB(db_file)                    # open the book 📒 (a real file: data stays)
 
 
 # --- the shape of the "paper" the client sends for a booking 📝 ---
