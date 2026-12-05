@@ -82,3 +82,7 @@ def slots_on(date: str, service_id: int):
     if slots is None:
         raise HTTPException(status_code=404, detail="This service doesn't exist")
     return slots
+
+@app.get("/clients")
+def list_clients():
+    return db.get_clients()

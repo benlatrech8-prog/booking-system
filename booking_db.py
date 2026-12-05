@@ -160,6 +160,15 @@ class BookingDB():
             start = add_minutes(start, STEP)
         return result
 
+    def get_clients(self):
+        cur=self.conn.cursor()
+        cur.execute("SELECT id,name,phone,email FROM clients")
+        rows=cur.fetchall()
+        result=[]
+        for id,name,phone,email in rows:
+            result.append({"id": id, "name": name, "phone": phone, "email": email})
+        return result
+
 if __name__ == "__main__":
     db = BookingDB(":memory:")
     #print(db.conn.execute("SELECT name FROM sqlite_master").fetchall())

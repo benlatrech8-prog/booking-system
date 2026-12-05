@@ -171,3 +171,17 @@ def test_create_client():
     assert response.json() == {"detail": "This email is already registered"}
 
 
+def test_get_clients():
+    main.db=BookingDB(":memory:")
+    response=client.get("/clients")
+    assert response.status_code == 200
+    assert response.json()==[]
+
+    main.db.add_client("mo","12340000","mo@example.com")
+    main.db.add_client("ne","56780000","ne@example.com")
+
+    response=client.get("/clients")
+    assert response.status_code == 200
+    assert response.json()==[{"id": 1, "name": "mo", "phone": "12340000", "email": "mo@example.com"},
+    {"id": 2, "name": "ne", "phone": "56780000", "email": "ne@example.com"}
+    ]
