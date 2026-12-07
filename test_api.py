@@ -185,3 +185,19 @@ def test_get_clients():
     assert response.json()==[{"id": 1, "name": "mo", "phone": "12340000", "email": "mo@example.com"},
     {"id": 2, "name": "ne", "phone": "56780000", "email": "ne@example.com"}
     ]
+def test_get_client():
+    main.db=BookingDB(":memory:")
+    main.db.add_client("mo","12340000","mo@example.com")
+    main.db.add_client("ne","56780000","ne@example.com")
+
+    response=client.get("/clients/1")
+    assert response.status_code == 200
+    assert response.json() == {"id":1 , "name":"mo" , "phone":"12340000" ,"email":"mo@example.com"}
+def test_get_client_not_found():
+    main.db=BookingDB(":memory:")
+    main.db.add_client("mo","12340000","mo@example.com")
+    main.db.add_client("ne","56780000","ne@example.com")
+
+    response = client.get("/clients/33")
+    assert response.status_code == 404
+    assert response.json() == {"detail":"This client doesn't exist"}

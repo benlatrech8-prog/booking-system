@@ -169,6 +169,15 @@ class BookingDB():
             result.append({"id": id, "name": name, "phone": phone, "email": email})
         return result
 
+    def get_client(self, client_id):
+        cur=self.conn.cursor()
+        cur.execute("SELECT id, name, phone, email FROM clients WHERE id=?",(client_id,))
+        row=cur.fetchone()
+        if row is None:
+            return None
+        client_id, name, phone, email = row
+        return {"id":client_id , "name":name , "phone":phone ,"email":email }
+
 if __name__ == "__main__":
     db = BookingDB(":memory:")
     #print(db.conn.execute("SELECT name FROM sqlite_master").fetchall())
