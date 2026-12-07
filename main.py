@@ -86,3 +86,10 @@ def slots_on(date: str, service_id: int):
 @app.get("/clients")
 def list_clients():
     return db.get_clients()
+
+@app.get("/clients/{client_id}")
+def client_by_id(client_id: int):
+    result = db.get_client(client_id)
+    if result is None:
+        raise HTTPException(status_code= 404 ,detail="This client doesn't exist")
+    return result
