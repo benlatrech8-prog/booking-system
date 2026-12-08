@@ -1,5 +1,5 @@
 from booking_db import BookingDB
-
+from seed import seed_demo
 
 def test_is_free():
     db = BookingDB(":memory:")
@@ -98,6 +98,12 @@ def test_add_client():
     count =db.conn.execute("SELECT COUNT(*) FROM clients").fetchone()[0]
     assert count == 2
 
+def test_seed_demo_runs_twice():
+    db= BookingDB(":memory:")
+    seed_demo(db)
+    seed_demo(db)
+    assert len(db.get_services()) == 2
+    assert len(db.get_clients()) == 3
 
 if __name__ == "__main__":
     test_is_free()
