@@ -4,6 +4,13 @@
 
 Backend for a car wash booking system, built with Python, FastAPI and SQLite.
 
+## 🚀 Live demo
+**https://booking-system-8623.onrender.com/docs**
+
+Try the API in your browser (Swagger UI).
+Free hosting: the first request can take ~1 minute while the server wakes up,
+and the demo data resets on every restart. Production would use PostgreSQL.
+
 ## Why
 I had built a static frontend for a car wash. This project turns it into a
 real application with a database and a backend.
