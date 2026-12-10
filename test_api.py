@@ -201,3 +201,37 @@ def test_get_client_not_found():
     response = client.get("/clients/33")
     assert response.status_code == 404
     assert response.json() == {"detail":"This client doesn't exist"}
+def test_client_bookings():
+    main.db=BookingDB(":memory:")
+    main.db.add_client("sara", "0151 0000000", "sara@example.com")
+    main.db.add_service("wash", 30, 25)
+    main.db.add_service("full wash", 60, 50)
+    main.db.add_booking(1, 2, "2026-12-17", "10:00")
+    main.db.add_booking(1, 1, "2026-12-18", "11:00")
+    main.db.add_booking(1, 1, "2026-12-17", "11:00")
+
+    response=client.get("clients/1/bookings")
+    assert response.status_code == 200
+    assert response.json() == [{'id': 1, 'service': 'full wash', 'date': '2026-12-17', 'start_time': '10:00', 'end_time': '11:00'},
+    {'id': 3, 'service': 'wash', 'date': '2026-12-17', 'start_time': '11:00', 'end_time': '11:30'},
+    {'id': 2, 'service': 'wash', 'date': '2026-12-18', 'start_time': '11:00', 'end_time': '11:30'}]
+
+def test_client_bookings_empty():
+    main.db=BookingDB(":memory:")
+    main.db.add_client("sara", "0151 0000000", "sara@example.com")
+    main.db.add_service("wash", 30, 25)
+    main.db.add_service("full wash", 60, 50)
+
+    response=client.get("clients/1/bookings")
+    assert response.status_code == 200
+    assert response.json() == []
+
+def test_client_bookings_client_not_found():
+    main.db=BookingDB(":memory:")
+    main.db.add_client("sara", "0151 0000000", "sara@example.com")
+    main.db.add_service("wash", 30, 25)
+    main.db.add_service("full wash", 60, 50)
+
+    response=client.get("/clients/9/bookings")
+    assert response.status_code == 404
+    assert response.json() == {"detail": "This client doesn't exist"}

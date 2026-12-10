@@ -178,6 +178,21 @@ class BookingDB():
         client_id, name, phone, email = row
         return {"id":client_id , "name":name , "phone":phone ,"email":email }
 
+    def bookings_by(self, client_id):
+        cur= self.conn.cursor()
+        if not self.client_exists(client_id):
+            return None
+        cur.execute("""SELECT bookings.id, services.type, bookings.date, bookings.start_time, bookings.end_time
+            FROM bookings JOIN services ON bookings.service_id = services.id
+            WHERE  bookings.client_id = ?
+            ORDER BY bookings.date, bookings.start_time
+        """,(client_id,))
+        rows= cur.fetchall()
+        result = []
+        for booking_id, service_name, date, start_time, end_time in rows:
+            result.append({"id":booking_id , "service":service_name , "date":date ,"start_time":start_time, "end_time":end_time})
+        return result
+
 if __name__ == "__main__":
     db = BookingDB(":memory:")
     #print(db.conn.execute("SELECT name FROM sqlite_master").fetchall())
@@ -188,15 +203,16 @@ if __name__ == "__main__":
     db.add_service("full wash", 60, 45)
     #print(db.conn.execute("SELECT * FROM clients").fetchall())
     #print(db.conn.execute("SELECT * FROM services").fetchall())
-    assert db.get_duration(1) == 30
-    assert db.get_duration(2) == 60
-    print(db.add_booking(1, 2, "2026-11-17", "10:00"))   # True  ✅ Ali, full wash 10:00-11:00
+    #assert db.get_duration(1) == 30
+    #assert db.get_duration(2) == 60
+    print(db.add_booking(1, 2, "2026-12-17", "10:00"))   # True  ✅ Ali, full wash 10:00-11:00
     print(db.add_booking(2, 1, "2026-11-17", "10:30"))   # False ❌ collides
-    print(db.add_booking(2, 1, "2026-11-17", "11:00"))   # True  ✅ touches only
-    print(db.add_booking(1, 99, "2026-11-18", "12:00"))
+    print(db.add_booking(1, 1, "2026-12-10", "11:00"))   # True  ✅ touches only
+    print(db.add_booking(1, 1, "2026-10-17", "12:00"))
     #print(db.conn.execute("SELECT * FROM bookings").fetchall())
-    print(db.bookings_on("2026-11-17"))
-    print(db.bookings_on("2030-01-01"))    # → []
-    print(db.get_services())
-    print("done")
+    #print(db.bookings_on("2026-11-17"))
+    #print(db.bookings_on("2030-01-01"))    # → []
+    #print(db.get_services())
+    #print("done")
+    print(db.bookings_by(1))
 
