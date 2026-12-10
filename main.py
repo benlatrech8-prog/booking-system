@@ -94,3 +94,9 @@ def client_by_id(client_id: int):
     if result is None:
         raise HTTPException(status_code= 404 ,detail="This client doesn't exist")
     return result
+@app.get("/clients/{client_id}/bookings")
+def bookings_for(client_id: int):
+    result = db.bookings_by(client_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="This client doesn't exist")
+    return result

@@ -105,6 +105,20 @@ def test_seed_demo_runs_twice():
     assert len(db.get_services()) == 2
     assert len(db.get_clients()) == 3
 
+def test_bookings_by():
+    db=BookingDB(":memory:")
+    db.add_client("Ali", "0151 0000000", "ali@example.com")
+    db.add_client("sara", "0151 0000000", "sara@example.com") 
+    db.add_service("wash", 30, 25)          # id 1
+    db.add_service("full wash", 60, 45)     # id 2
+    db.add_client("Mo", "12340000", "mo@example.com")
+    db.add_booking(2, 1, "2026-11-17", "11:00")
+    db.add_booking(2, 2, "2026-11-17", "11:30")
+    db.add_booking(1, 2, "2026-12-17", "10:00")
+    db.add_booking(1, 2, "2026-12-10", "10:00")
+    db.add_booking(1, 2, "2026-10-17", "10:00")
+    dates = [b["date"] for b in db.bookings_by(1)]
+    assert dates == ["2026-10-17", "2026-12-10", "2026-12-17"]
 if __name__ == "__main__":
     test_is_free()
     test_add_booking()
