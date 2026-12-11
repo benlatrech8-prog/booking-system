@@ -48,13 +48,20 @@ def test_bookings_on():
     db.add_service("full wash", 60, 45)
     db.add_booking(2, 1, "2026-11-17", "11:00")    # Sara, added first
     db.add_booking(1, 2, "2026-11-17", "10:00")    # Ali, added second
-
+    db.add_booking(2, 2, "2026-11-20", "14:00")
     # Act + Assert
     assert db.bookings_on("2026-11-17") == [
-        {"client": "Ali", "service": "full wash", "start": "10:00", "end": "11:00"},
-        {"client": "Sara", "service": "wash", "start": "11:00", "end": "11:30"},
+        {"client": "Ali", "service": "full wash", "start": "10:00", "end": "11:00", "date" : "2026-11-17"},
+        {"client": "Sara", "service": "wash", "start": "11:00", "end": "11:30", "date" : "2026-11-17" },
     ]
     assert db.bookings_on("2030-01-01") == []      # empty day → empty list, not an error
+
+    assert db.bookings_on() == [
+        {"client": "Ali", "service": "full wash", "start": "10:00", "end": "11:00", "date" : "2026-11-17"},
+        {"client": "Sara", "service": "wash", "start": "11:00", "end": "11:30", "date" : "2026-11-17"},
+        {"client": "Sara", "service": "full wash", "start": "14:00", "end": "15:00", "date" : "2026-11-20"}
+    ]
+
     db.conn.close()
 
 def test_delete_booking():

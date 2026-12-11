@@ -102,19 +102,27 @@ class BookingDB():
         self.conn.commit()
         return "ok"
 
-    def bookings_on(self, date):
+    def bookings_on(self, date=None):
         cur= self.conn.cursor()
-        cur.execute("""SELECT clients.name, services.type, bookings.start_time, bookings.end_time
-        FROM bookings
-        INNER JOIN clients ON bookings.client_id = clients.id
-        INNER JOIN services ON bookings.service_id = services.id
-        WHERE bookings.date = ?
-        ORDER BY bookings.start_time
-        """,(date,))
+        if date is None:
+            cur.execute("""SELECT clients.name, services.type, bookings.start_time, bookings.end_time, bookings.date
+            FROM bookings
+            INNER JOIN clients ON bookings.client_id = clients.id
+            INNER JOIN services ON bookings.service_id = services.id
+            ORDER BY bookings.date,bookings.start_time
+            """)
+        else:
+           cur.execute("""SELECT clients.name, services.type, bookings.start_time, bookings.end_time, bookings.date
+            FROM bookings
+            INNER JOIN clients ON bookings.client_id = clients.id
+            INNER JOIN services ON bookings.service_id = services.id
+            WHERE bookings.date = ?
+            ORDER BY bookings.start_time
+            """,(date,))
         rows = cur.fetchall()
         result = []
-        for name, service, start, end in rows:
-            result.append({"client": name, "service": service, "start": start, "end": end })
+        for name, service, start, end, date in rows:
+            result.append({"client": name, "service": service, "start": start, "end": end, "date": date })
         return result
 
     def get_services(self):

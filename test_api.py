@@ -90,19 +90,43 @@ def test_list_bookings():
         main.db = BookingDB(":memory:")
         main.db.add_client("Ali", "0150 000000", "ali@examlp.com")
         main.db.add_service("wash", 30, 25)
+        main.db.add_service("full wash", 60, 45)
         main.db.add_booking(1, 1, "2026-11-25", "10:00")
 
         response =client.get("/bookings?date=2026-11-25")
 
         assert response.status_code == 200
         assert response.json() == [
-        {"client": "Ali", "service": "wash", "start": "10:00", "end": "10:30"}
+        {"client": "Ali", "service": "wash", "start": "10:00", "end": "10:30", "date": "2026-11-25"}
         ]
+def test_list_bookings_empty():
+        main.db = BookingDB(":memory:")
+        main.db.add_client("Ali", "0150 000000", "ali@examlp.com")
+        main.db.add_service("wash", 30, 25)
+        main.db.add_service("full wash", 60, 45)
+        main.db.add_booking(1, 1, "2026-11-25", "10:00")
 
         response = client.get("/bookings?date=2030-11-25")
 
         assert response.status_code == 200
         assert response.json() == []
+def test_list_all_bookings():
+        main.db = BookingDB(":memory:")
+        main.db.add_client("Ali", "0150 000000", "ali@examlp.com")
+        main.db.add_service("wash", 30, 25)
+        main.db.add_service("full wash", 60, 45)
+        main.db.add_booking(1, 1, "2026-11-25", "10:00")
+        main.db.add_client("mo","12340000","mo@example.com")
+        main.db.add_client("ne","56780000","ne@example.com")
+        main.db.add_booking(3, 2, "2026-10-25", "09:00")
+        main.db.add_booking(2, 1, "2026-11-11", "18:00")
+        response = client.get("/bookings")
+        assert response.status_code == 200
+        assert response.json() == [
+        {"client": "ne", "service": "full wash", "start": "09:00", "end": "10:00", "date": "2026-10-25"},
+        {"client": "mo", "service": "wash", "start": "18:00", "end": "18:30", "date": "2026-11-11"},
+        {"client": "Ali", "service": "wash", "start": "10:00", "end": "10:30", "date": "2026-11-25"}
+        ]
 
 def test_cancel_booking():
     main.db = BookingDB(":memory:")
