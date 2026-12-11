@@ -39,7 +39,7 @@ def list_services():
 
 # --- GET /bookings?date=... : bookings of one day 📅 ---
 @app.get("/bookings")                           # GET + URL "/bookings"
-def list_bookings(date: str):                   # "date" is not in the URL path → FastAPI reads it after "?"
+def list_bookings(date: str | None = None):     # "date" is not in the URL path → FastAPI reads it after "?" str | None = "a string, or nothing" (the type)
     return db.bookings_on(date)                 # empty day → [] with 200 (not 404!)
                                                 # no date at all → 422 automatically (FastAPI)
 
