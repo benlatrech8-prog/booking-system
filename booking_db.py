@@ -207,8 +207,8 @@ class BookingDB():
         row = cur.fetchone()
         if row is None:
             return None
-        s_id, type, duration, price = row
-        return {"id": s_id, "name": type, "duration": duration, "price": price}
+        s_id, name, duration, price = row
+        return {"id": s_id, "name": name, "duration": duration, "price": price}
 
 
 if __name__ == "__main__":
