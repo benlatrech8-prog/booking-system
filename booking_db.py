@@ -201,6 +201,16 @@ class BookingDB():
             result.append({"id":booking_id , "service":service_name , "date":date ,"start_time":start_time, "end_time":end_time})
         return result
 
+    def get_service(self, service_id):
+        cur = self.conn.cursor()
+        cur.execute("SELECT id, type, duration, price FROM services WHERE services.id = ?",(service_id,))
+        row = cur.fetchone()
+        if row is None:
+            return None
+        s_id, type, duration, price = row
+        return {"id": s_id, "name": type, "duration": duration, "price": price}
+
+
 if __name__ == "__main__":
     db = BookingDB(":memory:")
     #print(db.conn.execute("SELECT name FROM sqlite_master").fetchall())
