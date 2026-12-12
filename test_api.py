@@ -259,3 +259,26 @@ def test_client_bookings_client_not_found():
     response=client.get("/clients/9/bookings")
     assert response.status_code == 404
     assert response.json() == {"detail": "This client doesn't exist"}
+def test_get_service_id():
+    main.db=BookingDB(":memory:")
+    main.db.add_service("wash", 30, 25)
+
+    response= client.get("/services/1")
+    assert response.status_code == 200
+    assert response.json() == {"id": 1, "name": "wash", "duration": 30, "price": 25}
+
+def test_get_service_id_not_exist():
+    main.db=BookingDB(":memory:")
+    main.db.add_service("wash", 30, 25)
+
+    response= client.get("/services/4")
+    assert response.status_code == 404
+    assert response.json() == {"detail": "This service doesn't exist"}
+
+def test_get_service_id_wrong_value():
+    main.db=BookingDB(":memory:")
+    main.db.add_service("wash", 30, 25)
+
+    response= client.get("/services/abs")
+    assert response.status_code == 422
+
