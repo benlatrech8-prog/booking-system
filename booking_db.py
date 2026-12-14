@@ -102,9 +102,9 @@ class BookingDB():
         self.conn.commit()
         return "ok"
 
-    def bookings_on(self, date=None):
+    def bookings_on(self, booking_date=None):
         cur= self.conn.cursor()
-        if date is None:
+        if booking_date is None:
             cur.execute("""SELECT clients.name, services.type, bookings.start_time, bookings.end_time, bookings.date
             FROM bookings
             INNER JOIN clients ON bookings.client_id = clients.id
@@ -118,7 +118,7 @@ class BookingDB():
             INNER JOIN services ON bookings.service_id = services.id
             WHERE bookings.date = ?
             ORDER BY bookings.start_time
-            """,(date,))
+            """,(booking_date,))
         rows = cur.fetchall()
         result = []
         for name, service, start, end, date in rows:

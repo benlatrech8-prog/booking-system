@@ -88,7 +88,7 @@ def test_create_booking():
 
 def test_list_bookings():
         main.db = BookingDB(":memory:")
-        main.db.add_client("Ali", "0150 000000", "ali@examlp.com")
+        main.db.add_client("Ali", "0150 000000", "ali@example.com")
         main.db.add_service("wash", 30, 25)
         main.db.add_service("full wash", 60, 45)
         main.db.add_booking(1, 1, "2026-11-25", "10:00")
@@ -101,7 +101,7 @@ def test_list_bookings():
         ]
 def test_list_bookings_empty():
         main.db = BookingDB(":memory:")
-        main.db.add_client("Ali", "0150 000000", "ali@examlp.com")
+        main.db.add_client("Ali", "0150 000000", "ali@example.com")
         main.db.add_service("wash", 30, 25)
         main.db.add_service("full wash", 60, 45)
         main.db.add_booking(1, 1, "2026-11-25", "10:00")
@@ -112,7 +112,7 @@ def test_list_bookings_empty():
         assert response.json() == []
 def test_list_all_bookings():
         main.db = BookingDB(":memory:")
-        main.db.add_client("Ali", "0150 000000", "ali@examlp.com")
+        main.db.add_client("Ali", "0150 000000", "ali@example.com")
         main.db.add_service("wash", 30, 25)
         main.db.add_service("full wash", 60, 45)
         main.db.add_booking(1, 1, "2026-11-25", "10:00")
@@ -128,9 +128,15 @@ def test_list_all_bookings():
         {"client": "Ali", "service": "wash", "start": "10:00", "end": "10:30", "date": "2026-11-25"}
         ]
 
+def test_list_all_bookings_empty():
+        main.db = BookingDB(":memory:")
+        response = client.get("/bookings")
+        assert response.status_code == 200
+        assert response.json() == []
+
 def test_cancel_booking():
     main.db = BookingDB(":memory:")
-    main.db.add_client("Ali", "0150 000000", "ali@examlp.com")
+    main.db.add_client("Ali", "0150 000000", "ali@example.com")
     main.db.add_service("wash", 30, 25)
     main.db.add_booking(1, 1, "2026-11-25", "10:00")
 
@@ -147,7 +153,7 @@ def test_cancel_booking():
 
 def test_slots_on():
     main.db= BookingDB(":memory:")
-    main.db.add_client("Ali", "0150 000000", "ali@examlp.com")
+    main.db.add_client("Ali", "0150 000000", "ali@example.com")
     main.db.add_service("wash", 30, 25)
     main.db.add_service("full wash", 60, 45)
     main.db.add_booking(1, 1, "2026-11-29", "10:00")
